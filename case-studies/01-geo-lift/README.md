@@ -1,4 +1,4 @@
-# Case 01 — Geo lift for a paid-media brand campaign
+# Case 01: Geo lift for a paid-media brand campaign
 
 **Method:** Synthetic control (Abadie, Diamond, Hainmueller 2010) applied to a
 DMA-level weekly panel.
@@ -14,20 +14,20 @@ with a placebo-in-space empirical p-value ≤ 0.10 and a clean pre-period fit.
 The **power analysis** up front is the piece that matters for a media team
 planning the test: given the weekly noise in trial-starts and a realistic post-
 period length, what is the smallest lift we could detect?  If the MDE is larger
-than the lift we plausibly expect, the test is not worth running — recommend a
+than the lift we plausibly expect, the test is not worth running.  Recommend a
 larger treated market or a longer post window.
 
 ## Business framing
 
-Paid-media campaigns that are not directly clickable — brand video, audio,
-OOH — can't be measured cleanly with last-touch or even an MTA model.  Geo
+Paid-media campaigns that are not directly clickable (brand video, audio,
+OOH) can't be measured cleanly with last-touch or even an MTA model.  Geo
 holdouts are the paid-media version of an A/B test: pick a target market, pick
 comparable donor markets, turn the campaign **on** in the target and leave it
 **off** in the donors.  The difference between the target DMA and a synthetic
 blend of donors is the incremental effect.
 
 This is the approach that tends to survive a finance review because the
-counterfactual is explicit and auditable — you can point to the donor weights
+counterfactual is explicit and auditable: you can point to the donor weights
 and the pre-period fit.
 
 ## Method
@@ -42,7 +42,7 @@ on the simplex $\Delta^J = \{w \ge 0, \sum_j w_j = 1\}$.  We solve with SLSQP
 Estimated per-week effect: $\hat\tau_t = Y_{1t} - \sum_j \hat w_j Y_{jt}$.
 Post-period ATT: the mean of $\hat\tau_t$ over treated weeks.
 
-## Inference — placebo in space
+## Inference: placebo in space
 
 Standard errors on SC don't have a clean closed form (one treated unit).  We
 follow Abadie's permutation recipe: re-fit SC pretending each donor is the
@@ -52,7 +52,7 @@ resulting placebo distribution, report the rank as an empirical p-value.
 Donors with pathological pre-fit (pre-RMSPE > 20× the treated's) are dropped;
 they can't be interpreted as comparison units.
 
-## Power — plan before you run
+## Power: plan before you run
 
 Paid-media teams often request geo lift tests when the expected lift is in the
 low-single-digit percent.  If weekly donor SD is 25 trials and the post-period
@@ -61,7 +61,7 @@ is 12 weeks, the MDE at 80% power / α=0.05 is roughly
 $$\text{MDE} = (z_{\alpha/2} + z_\beta) \cdot \frac{\sigma}{\sqrt{T_{\text{post}}}} \approx (1.96 + 0.84) \cdot \frac{25}{\sqrt{12}} \approx 20\ \text{trials/wk}.$$
 
 If that's larger than your expected business lift, the test will fail to
-detect a real effect — push harder or pick a bigger treated market.
+detect a real effect.  Push harder or pick a bigger treated market.
 
 ## Reproduce
 
@@ -89,9 +89,9 @@ MDE (80% power, alpha=0.05, 12w post): 38.4 trials/wk
 |---|---|
 | Non-clickable paid media (brand video, audio, OOH) | ✅ |
 | One or a few treated markets, many donors, long pre-period | ✅ |
-| Treated DMA is at the edge of the donor distribution (e.g., NYC) | ⚠️ No convex blend may fit — consider augmented SC |
+| Treated DMA is at the edge of the donor distribution (e.g., NYC) | ⚠️ No convex blend may fit; consider augmented SC |
 | Very short post window (< 4 weeks) or very noisy outcome | ❌ MDE likely exceeds realistic lift |
-| National always-on campaign | ❌ No untreated donors — reach for MMM (case 04) |
+| National always-on campaign | ❌ No untreated donors, so reach for MMM (case 04) |
 
 ## Limitations & what I'd do next
 

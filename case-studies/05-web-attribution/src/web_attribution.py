@@ -1,4 +1,4 @@
-"""Case 05 — Web attribution: session stitching, cookie loss, window sensitivity.
+"""Case 05: Web attribution (session stitching, cookie loss, window sensitivity).
 
 Given a first-party event log with (user_id, device, event_ts, event_type,
 channel), this module does the plumbing every production web-attribution stack

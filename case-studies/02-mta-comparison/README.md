@@ -1,4 +1,4 @@
-# Case 02 — Multi-touch attribution: rule-based vs data-driven
+# Case 02: Multi-touch attribution, rule-based vs data-driven
 
 **Methods:** Last-touch, first-touch, linear, position-based (40/20/40),
 time-decay, Markov-chain removal effect, Shapley value.
@@ -9,7 +9,7 @@ and which are carrying load they're not being credited for?*
 
 On simulated path data where display and video drive most of the incremental
 conversion but branded search and paid search capture the last click, the
-attribution methods disagree by **20+ percentage points** on display's share.
+attribution methods disagree by 20+ percentage points on display's share.
 Last-touch systematically under-credits upper-funnel display + video.  Markov
 removal moves credit back toward display/video and closer to the known truth;
 Shapley is included as a contrast because, at this 10k-user sample size, it
@@ -30,8 +30,8 @@ the comparison.
 
 The specific question that shows up in a quarterly planning cycle is:
 *"If we shift 20% of display budget into brand search, what happens?"*  LTA says
-this is costless because display wasn't getting credit anyway.  Markov — and
-the incrementality framing in cases 01 and 03 — says otherwise; Shapley is shown
+this is costless because display wasn't getting credit anyway.  Markov (and
+the incrementality framing in cases 01 and 03) says otherwise; Shapley is shown
 here as a sample-size-sensitive failure mode, not as corroboration.
 
 ## Methods
@@ -109,13 +109,13 @@ Shapley                          0.689         0.138    0.000  0.000    0.000   
   display and video**, moving closer to the truth without getting all the way
   there.  The under-shoot relative to truth is the first-order-Markov
   stationarity assumption biting.
-- **First-touch is the mirror image of LTA** — right direction on display
+- **First-touch is the mirror image of LTA.**  Right direction on display
   (0.29 vs truth 0.28), wrong on everything else.
 - **Shapley is badly behaved at N=10k users.**  Coalition-level conversion
   rates for rare combinations (e.g. display-without-search) have noisy
   marginals; the method collapses credit onto the coalitions it can see.
-  Shapley ships here for completeness, but **Markov is the method to trust at
-  realistic sample sizes**.  At N ≥ 250k users with ≤ 6 channels, Shapley
+  Shapley ships here for completeness, but Markov is the method to trust at
+  realistic sample sizes.  At N ≥ 250k users with ≤ 6 channels, Shapley
   stabilises.
 
 ## When each method is appropriate
@@ -127,13 +127,13 @@ Shapley                          0.689         0.138    0.000  0.000    0.000   
 | Time-decay | Conversion dynamics are dominated by recency (e.g., re-engagement) |
 | Markov | Lots of paths, stable channel mix, want something inspectable |
 | Shapley | Small channel set (< 10), want axiomatic guarantees, have patience for $2^n$ |
-| None of the above | You need *incremental* credit, not fractional — see case 03 (conversion lift) and case 01 (geo holdouts) |
+| None of the above | You need *incremental* credit, not fractional; see case 03 (conversion lift) and case 01 (geo holdouts) |
 
 ## Limitations
 
 1. **No timestamps.** Time-decay here is in touch-index, not wall-clock.  Real
    implementations should use hours-before-conversion with a half-life in the
-   1–7 day range.
+   1-7 day range.
 2. **First-order Markov.** Assumes the next channel depends only on the current
    channel.  Second-order chains recover slightly better on longer paths but
    have calibration issues at small sample sizes.
@@ -142,8 +142,8 @@ Shapley                          0.689         0.138    0.000  0.000    0.000   
    user intent, and iOS / cookie-loss regime changes all violate this.
 4. **Incrementality ≠ attribution.** Even Shapley only tells you *which
    channels got credit, under the observed touch-pattern joint distribution*.
-   It does **not** tell you what would happen if you cut display spend by 30% —
-   the mix would shift, and the removal-effect is computed under the old mix.
+   It does not tell you what would happen if you cut display spend by 30%.
+   The mix would shift, and the removal-effect is computed under the old mix.
    For that question, use conversion lift (case 03) or geo holdouts (case 01).
 
 ## References

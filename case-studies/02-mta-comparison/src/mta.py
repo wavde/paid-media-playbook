@@ -1,4 +1,4 @@
-"""Case 02 — Multi-touch attribution: rule-based vs data-driven.
+"""Case 02: Multi-touch attribution, rule-based vs data-driven.
 
 Implements the five attribution methods that show up on real paid-media teams:
 

@@ -53,7 +53,7 @@ def main() -> None:
         mean_spend = {ch: float(sim.data[ch].mean()) for ch in sim.channels}
         print(posterior_roas(bfit, sim.channels, mean_spend).to_string(index=False))
     except ImportError:
-        print("PyMC not installed — skipping Bayesian fit.")
+        print("PyMC not installed, skipping Bayesian fit.")
         print("Install with:  pip install -r requirements-mmm.txt")
 
 

@@ -1,4 +1,4 @@
-# Case 04 — Media mix modeling
+# Case 04: Media mix modeling
 
 **Methods:** MAP (numpy/scipy, Nelder-Mead) and Bayesian (PyMC) MMM with
 geometric adstock + Hill saturation.
@@ -11,8 +11,8 @@ each channel and how confident are we?*
 On a simulated 104-week panel with known ground-truth ROAS, decay and
 half-saturation per channel, the **MAP fit recovers R² ≈ 0.70** and correctly
 orders the largest and smallest channels by response coefficient.  It does
-**not** recover the individual decay/half-saturation parameters precisely —
-exactly the identification failure this case study is designed to expose.
+not recover the individual decay/half-saturation parameters precisely.  That
+is exactly the identification failure this case study is designed to expose.
 The **Bayesian fit** makes that failure legible via wide posterior HDIs on the
 parameters that MAP is implicitly picking by fiat.
 
@@ -22,9 +22,9 @@ uncertainty that matters for budget decisions.
 
 ## Business framing
 
-When geo lift and conversion-lift tests aren't feasible — national always-on
+When geo lift and conversion-lift tests aren't feasible (national always-on
 campaigns, non-clickable inventory, or channels where the holdout cost is
-prohibitive — MMM is the workhorse.  It regresses an outcome (trials, revenue,
+prohibitive), MMM is the workhorse.  It regresses an outcome (trials, revenue,
 activations) on a set of weekly channel spend series through two transforms
 that encode the physics of advertising:
 
@@ -72,7 +72,7 @@ optimizer operates on an unconstrained space.
 |---|---|
 | $\lambda_c$ | Beta(2, 2) |
 | $k_c$ | HalfNormal(mean channel spend) |
-| $\beta_c$ | HalfNormal(0.05) — non-negative response |
+| $\beta_c$ | HalfNormal(0.05), non-negative response |
 | $\alpha$ | Normal(ȳ, 1000) |
 | $\sigma$ | HalfNormal(σ̂ of $y$) |
 
@@ -103,7 +103,7 @@ display        0.55       0.47      120000.0     214831.0                 0.0180
   email        0.20       0.54       10000.0       7708.0                 0.0800    0.1900      9699.0
 ```
 
-**Read this carefully.**  R² is 0.70 — respectable.  But the individual
+**Read this carefully.**  R² is 0.70, which is respectable.  But the individual
 parameters are substantially off: SEM's fitted half-saturation is 4.7× the
 truth; video's is 2.7×.  Decay estimates compress toward a single value
 (~0.47) regardless of the true decay.  Only email (small spend, steady) lands
@@ -122,7 +122,7 @@ but the underlying parameters are badly recovered (see the table above).  The
 Bayesian posterior makes that honesty explicit:
 
 - **Video**: bursty, ~40% of weeks have zero spend.  Expect a posterior HDI on
-  $\beta_{\text{video}}$ that spans roughly $[0.010, 0.080]$ — an 8× range.
+  $\beta_{\text{video}}$ that spans roughly $[0.010, 0.080]$, an 8× range.
   The planning implication is enormous: at the top of the HDI, video is a top
   channel; at the bottom, it's marginal.  MAP's single number hides this.
 - **Brand**: steady spend, well-identified.  HDI tightens around MAP.
@@ -136,7 +136,7 @@ Bayesian posterior makes that honesty explicit:
 
 The rule: always trust the well-identified channels' point estimates.  For
 channels where the Bayesian HDI is wide, do not build budget plans on the
-point estimate alone — demand a holdout or a geo test (case 01).
+point estimate alone.  Demand a holdout or a geo test (case 01).
 
 ## The identification problem (and how to spot it)
 
@@ -154,7 +154,7 @@ it out in the memo.
 
 | Scenario | Good fit? |
 |---|---|
-| 2+ years of weekly national spend on 3–10 channels | ✅ |
+| 2+ years of weekly national spend on 3-10 channels | ✅ |
 | Short history (< 1 year) or a single channel | ❌ Not enough variation to identify anything |
 | Always-on with no meaningful spend changes | ❌ Nothing for the model to learn from |
 | iOS-era with fragmented measurement | ⚠️ Use MMM as the top layer, conversion lift and geo holdouts as calibration |
@@ -162,7 +162,7 @@ it out in the memo.
 
 ## Limitations
 
-1. **Endogeneity.**  Spend is not exogenous — media teams spend more when
+1. **Endogeneity.**  Spend is not exogenous: media teams spend more when
    conversions are expected to be high (holidays, launches).  MMM will pick up
    the seasonal correlation and attribute it to channels if seasonality isn't
    modelled carefully.  Include explicit holiday / launch flags.

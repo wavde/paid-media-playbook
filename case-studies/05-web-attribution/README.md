@@ -1,4 +1,4 @@
-# Case 05 — Web attribution deep dive
+# Case 05: Web attribution deep dive
 
 **Methods:** Session stitching, journey identity reconciliation, attribution-
 window sensitivity analysis, iOS/ATT visibility loss quantification.
@@ -9,13 +9,13 @@ journey is the stack actually seeing?*
 
 On a simulated event log with 18% user-level cookie-loss and realistic iOS
 app visibility loss, ~15% of stitched journeys span more than one user id on
-web, and **iOS journeys collapse to 1 event each under ATT** (vs ~6.4 on
+web, and iOS journeys collapse to 1 event each under ATT (vs ~6.4 on
 web/android).  Shortening the attribution window from 28 days to 1 day
 doubles brand+direct's share of display+video credit and cuts upper-funnel
 credit roughly in half.
 
-The point of this case is that **the attribution rule is downstream of
-stitching**, and stitching errors dominate attribution errors in the post-ATT
+The point of this case is that the attribution rule is downstream of
+stitching, and stitching errors dominate attribution errors in the post-ATT
 regime.
 
 ## Business framing
@@ -29,8 +29,8 @@ before they converted?*  The path from raw event log to answer passes through:
 3. **Attribution window**: decide how far back a touch is credited.
 4. **Rule or model**: LTA / MTA / Markov / Shapley (see case 02).
 
-Steps 1–3 are plumbing.  Step 4 is what everyone argues about.  In practice
-**the plumbing is where most of the measurement bias lives**, especially since
+Steps 1-3 are plumbing.  Step 4 is what everyone argues about.  In practice
+the plumbing is where most of the measurement bias lives, especially since
 iOS 14.5/ATT and Safari ITP reset how web cookies persist.
 
 ## The three mechanisms that break visibility
@@ -44,7 +44,7 @@ that new session, the pre-conversion touches look like a journey of zero.
 Mitigations (in order of effectiveness):
 
 - Authenticated user id (highest signal; requires login).
-- Device/IP probabilistic bridging (IAB standard; expect 60–70% match rates).
+- Device/IP probabilistic bridging (IAB standard; expect 60-70% match rates).
 - UTM persistence in localStorage with server-side join.
 
 ### 2. iOS 14.5 ATT / app identifiers
@@ -110,14 +110,14 @@ android_app    3249           503              503                6.46
 ## Reading the table
 
 - **iOS is a journey of one.**  4,800 iOS events map 1:1 to 4,800 "users" and
-  4,800 "journeys" — because under ATT the stack cannot stitch sessions
+  4,800 "journeys".  Under ATT the stack cannot stitch sessions
   back to a stable identifier, so every event looks like a new user's first
   touch.  Compare to android / web at ~6.4 events per journey.  This is the
   ATT visibility floor; any attribution result quoted on iOS traffic is
   measuring the floor, not the channel.
 - **1-day window**: brand + direct capture 47% of credit; display + video
   capture under 7% combined.  That is the paid-media team's measurement
-  worst case — upper funnel is invisible, budget shifts toward the
+  worst case: upper funnel is invisible, budget shifts toward the
   cheapest-looking channels, and total spend efficiency silently collapses.
 - **28-day window**: credit rebalances.  Display rises from 4.3% → 7.6%
   (+3.3 pp, ~77% relative); video from 2.3% → 5.0% (+2.7 pp, ~2.2×
@@ -129,8 +129,8 @@ android_app    3249           503              503                6.46
   well-stitched journeys; closer to 1-day for fragmented ones (iOS, post-
   ATT mobile).
 
-The delta between 1-day and 28-day is a **lower bound** on the measurement
-loss from ATT/cookie-loss — the upper bound is "you can't see the touch at
+The delta between 1-day and 28-day is a lower bound on the measurement
+loss from ATT/cookie-loss.  The upper bound is "you can't see the touch at
 all".
 
 ## What a production stack should expose
@@ -151,7 +151,7 @@ Beyond the rule-based dashboards most teams start with:
 
 ## Limitations
 
-1. **The journey reconciliation here is trivial** — a shared ``u_NNNNN`` prefix.
+1. **The journey reconciliation here is trivial:** a shared ``u_NNNNN`` prefix.
    In production you'd use a deterministic join on authenticated user id (login)
    plus a probabilistic fallback (IP + UA + geo bucket within a time window).
 2. **No privacy constraints modelled.**  ATT opt-in rates are ~25% on average
@@ -162,7 +162,7 @@ Beyond the rule-based dashboards most teams start with:
    touch credit.
 4. **No server-to-server measurement.**  Meta's CAPI / Google's Enhanced
    Conversions / LinkedIn's CAPI all restore some visibility by hashing PII
-   server-side.  A full treatment would model the match rate (typically 65–85%)
+   server-side.  A full treatment would model the match rate (typically 65-85%)
    and compare pixel-only vs CAPI journeys.
 
 ## References

@@ -1,4 +1,4 @@
-"""Case 01 — geo lift via synthetic control.
+"""Case 01: geo lift via synthetic control.
 
 Estimate the causal effect of a paid-media brand campaign run in a single
 target DMA, using a weighted blend of untreated donor DMAs as the counterfactual.

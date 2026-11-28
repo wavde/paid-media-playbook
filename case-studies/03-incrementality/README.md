@@ -1,4 +1,4 @@
-# Case 03 — Conversion lift / incrementality
+# Case 03: Conversion lift / incrementality
 
 **Method:** Matched-market (ghost-ad / PSA) conversion-lift test with two-
 proportion z-test readout and a Bayesian bootstrap CI on relative lift.
@@ -7,8 +7,8 @@ incremental conversion rate over an unexposed holdout?*
 
 ## TL;DR
 
-At a trial-start base rate of **0.5%** and a target relative lift of **+10%**,
-the required per-arm sample is ≈ **328k users** at α=0.05 / 80% power.  On the
+At a trial-start base rate of 0.5% and a target relative lift of +10%,
+the required per-arm sample is ≈ 328k users at α=0.05 / 80% power.  On the
 seeded draw, the +10% truth reads out at p=0.0195 with a wide CI; the +5%
 half-lift sensitivity happens to reject even more strongly (p=0.0010) because
 it lands high.  **Design power and pre-declared CIs matter more than a single
@@ -17,7 +17,7 @@ lucky p-value.**
 ## Business framing
 
 Every six months a marketing team proposes a conversion-lift test for a paid
-channel — usually display or video — to answer *"is this line item actually
+channel (usually display or video) to answer *"is this line item actually
 incremental?"*.  The test is reasonable and the answer is valuable.  What
 usually kills it is sample size.  Trial-start rates for paid-media audiences
 sit between 0.3% and 1.0%, which means even a +10% lift needs 100k+ per arm.
@@ -25,8 +25,8 @@ sit between 0.3% and 1.0%, which means even a +10% lift needs 100k+ per arm.
 This case is built so the *first* output of the script is the power analysis.
 If the MDE under your planned budget is larger than the lift you plausibly
 expect, the right answer is to kill the test, not run it underpowered and
-misread the null as evidence of no effect.  At **p=0.005** and a **+10% relative
-lift** target, the required per-arm sample is ≈ 325k — which is a much higher
+misread the null as evidence of no effect.  At p=0.005 and a +10% relative
+lift target, the required per-arm sample is ≈ 325k.  That is a much higher
 bar than most teams quote casually.
 
 ## Method
@@ -35,10 +35,10 @@ bar than most teams quote casually.
 
 At ad-serving time, eligible users are randomised into **treated** (served the
 real ad) and **control** (served a ghost ad or PSA of equivalent opportunity
-cost).  The conversion window runs 7–28 days.  The critical design invariants:
+cost).  The conversion window runs 7-28 days.  The critical design invariants:
 
-1. Randomisation happens at ad-server eligibility — not at impression delivery
-   — so selection bias from who-actually-sees-the-ad doesn't leak in.
+1. Randomisation happens at ad-server eligibility, not at impression delivery,
+   so selection bias from who-actually-sees-the-ad doesn't leak in.
 2. Both arms are subject to the same downstream funnel and the same other
    media.  The estimand is the marginal effect of this one placement.
 3. The holdout is not small: a 1% PSA holdout on a 20M eligibility pool gives
@@ -84,7 +84,7 @@ Lift(rel=+12.03% [+4.74%, +19.88%], abs=+0.0006, p=0.0010, n=327,922/arm)
 ```
 
 Note the sensitivity row above: the "half lift" draw happened to land higher
-than the headline draw on this seed — a useful reminder that a single
+than the headline draw on this seed.  It's a useful reminder that a single
 conversion-lift readout is a single draw from a wide sampling distribution.
 Always report the CI alongside the point estimate, and never treat a single
 test as a settled answer on a channel's incrementality.
@@ -113,8 +113,8 @@ test as a settled answer on a channel's incrementality.
    the SKAdNetwork-conversion-value layer, which breaks the nice randomisation
    granularity.  Document the loss explicitly in the readout.
 4. **Cannibalisation.**  If the control users simply see more of another ad
-   (organic, brand-search), the measured lift is the delta **net** of substitution.
-   That's often what finance wants — but memo it explicitly.
+   (organic, brand-search), the measured lift is the delta net of substitution.
+   That's often what finance wants, but memo it explicitly.
 
 ## References
 
