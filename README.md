@@ -6,13 +6,13 @@
 
 ![CI](https://github.com/wavde/paid-media-playbook/actions/workflows/ci.yml/badge.svg)
 
-The measurement methods that actually drive paid-media budget decisions —
+The measurement methods that actually drive paid-media budget decisions,
 written as reproducible case studies.  Each study pairs a simulator (so
 reviewers can regenerate data and verify that the method recovers the known
 ground truth) with a memo-style writeup covering the business framing, the
 method, the limitations, and a "when to use which" rule for the broader stack.
 
-Cases 00–06 use **synthetic** data. Cases 07 and 08 use public randomized
+Cases 00-06 use **synthetic** data. Cases 07 and 08 use public randomized
 experiments: the Criteo uplift dataset (display advertising) and the Hillstrom
 e-mail experiment (retail e-mail). The framing is inspired by paid-media work on
 productivity-software advertising (SEM + display as the primary paid channels,
@@ -23,7 +23,7 @@ segments, or accounts are used.
 
 | # | Case study | Methods | Status |
 |---|---|---|---|
-| 00 | [Method selection — when to use which](case-studies/00-method-selection/) | Decision matrix across all four methods | Complete |
+| 00 | [Method selection: when to use which](case-studies/00-method-selection/) | Decision matrix across all four methods | Complete |
 | 01 | [Geo lift for a paid-media brand campaign](case-studies/01-geo-lift/) | Synthetic control, placebo-in-space, MDE power analysis | Complete |
 | 02 | [MTA: rule-based vs data-driven](case-studies/02-mta-comparison/) | LTA, FTA, position, time-decay, Markov removal, Shapley + click/view credit weighting | Complete |
 | 03 | [Conversion lift / incrementality](case-studies/03-incrementality/) | Ghost-ad matched-market, two-proportion z, Bayesian bootstrap CI, sample-size planning | Complete |
@@ -38,7 +38,7 @@ Each case includes:
 1. A business question the way a paid-media or finance partner would phrase it.
 2. An explicit estimand with the assumptions stated.
 3. A simulator that generates data with known ground truth.
-4. A method implemented in a single inspectable module (100–300 lines).
+4. A method implemented in a single inspectable module (100-300 lines).
 5. A memo that would survive an interview take-home review.
 
 Start with [case 00](case-studies/00-method-selection/) for the "when to use
@@ -47,7 +47,7 @@ which" matrix; it makes the rest of the playbook easier to navigate.
 ## Stack
 
 - **numpy / scipy / pandas** as the default toolkit.
-- **PyMC** for the Bayesian MMM in case 04 (optional — the MAP reference
+- **PyMC** for the Bayesian MMM in case 04 (optional; the MAP reference
   implementation runs without it).  Install with:
   `pip install -r requirements-mmm.txt`.
 - Sequential-monitoring examples live in the sibling
@@ -91,14 +91,14 @@ each case study.
 
 ## Sibling repositories
 
-- **[causal-inference-playbook](https://github.com/wavde/causal-inference-playbook)** —
+- **[causal-inference-playbook](https://github.com/wavde/causal-inference-playbook)**:
   experimentation + quasi-experimental methods that underpin geo lift and
   conversion-lift (CUPED, synthetic control, DiD, propensity score, mSPRT).
-- **[experiment-toolkit](https://github.com/wavde/experiment-toolkit)** —
+- **[experiment-toolkit](https://github.com/wavde/experiment-toolkit)**:
   small PyPI package for sample sizing, CUPED, sequential tests, and DiD.
-- **[product-analytics-deepdive](https://github.com/wavde/product-analytics-deepdive)** —
+- **[product-analytics-deepdive](https://github.com/wavde/product-analytics-deepdive)**:
   funnel, retention, segmentation, north-star metric work.
-- **[analytics-sandbox](https://github.com/wavde/analytics-sandbox)** — SQL
+- **[analytics-sandbox](https://github.com/wavde/analytics-sandbox)**: SQL
   reference, including a last-touch attribution problem.
 
 ## Out of scope

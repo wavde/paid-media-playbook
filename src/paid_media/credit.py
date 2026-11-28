@@ -7,8 +7,8 @@ intent.  Treating them equally inflates display's apparent contribution.
 
 The default here mirrors the real-world convention used on paid-media teams at
 large tech companies: clicks get full credit, views get partial credit.  The
-canonical factor in this playbook is **clicks=1.0, views=0.4** — a 60% haircut
-on views — which is deliberately conservative because:
+canonical factor in this playbook is **clicks=1.0, views=0.4**, a 60% haircut
+on views.  That is deliberately conservative because:
 
 1. View-through conversions have a higher share of organic/direct demand.
 2. Without the haircut, display systematically steals credit from SEM.

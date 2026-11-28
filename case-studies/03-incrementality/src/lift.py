@@ -1,4 +1,4 @@
-"""Case 03 — Conversion lift / incrementality for low base-rate paid media.
+"""Case 03: Conversion lift / incrementality for low base-rate paid media.
 
 A paid-media conversion-lift test exposes a holdout (``control``) and an
 exposed (``treated``) arm to matched user populations.  The exposed arm sees
@@ -6,7 +6,7 @@ the real ad; the control sees a placebo / ghost ad / PSA.  The difference in
 conversion rates, scaled, is the **incremental lift**.
 
 The binding constraint on conversion-lift tests in practice is **statistical
-power** at low base rates.  Trial-start rates in the 0.3–0.8% range mean even a
+power** at low base rates.  Trial-start rates in the 0.3-0.8% range mean even a
 15% relative lift needs ~200k users per arm to detect at 80% power.  This
 module makes the power calc the first-class citizen.
 """

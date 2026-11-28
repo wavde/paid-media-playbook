@@ -1,4 +1,4 @@
-# Case 00 — When to use which: a decision matrix for paid-media measurement
+# Case 00: When to use which (a decision matrix for paid-media measurement)
 
 The four methods in this playbook answer different questions.  Picking the
 wrong one produces an answer that looks precise and is systematically biased.
@@ -21,7 +21,7 @@ wrong one produces an answer that looks precise and is systematically biased.
 | Grain | Market-week | User-touch | User-eligibility | Channel-week |
 | Estimand | ATT on treated DMA | Fractional credit per channel | ITT lift for one placement | Marginal ROAS curve |
 | Randomisation | Quasi (geo) | Observational | True randomisation | Observational |
-| Time to read | 8–16 weeks | Any | 2–8 weeks | 6–12 months of data |
+| Time to read | 8-16 weeks | Any | 2-8 weeks | 6-12 months of data |
 | Cost | Lost incremental in donor DMAs | Path data infra | Holdout opportunity cost | Modeling time |
 | Bias risk | Wrong donors / spillover | Confounded paths / no counterfactual | Interference | Endogeneity, co-movement |
 | Works on non-clickable | ✅ | ❌ | ❌ | ✅ |
@@ -37,13 +37,13 @@ A paid-media measurement stack that earns its keep usually looks like this:
    experimentally rigorous, so it has to be calibrated.
 
 2. **Geo lift and conversion lift** provide the calibration anchors.  Every
-   6–12 months a major channel is tested experimentally; the result is used to
-   adjust the MMM's channel beta (not the model structure — a scale factor is
+   6-12 months a major channel is tested experimentally; the result is used to
+   adjust the MMM's channel beta (not the model structure; a scale factor is
    enough).  The best MMM teams publish their calibration ratios.
 
 3. **MTA** runs daily on the tracked paths and answers tactical questions
-   (creative, audience, bidding).  It is **explicitly not** the source of
-   truth for budget reallocation — that role is MMM's.  MTA's value is speed
+   (creative, audience, bidding).     It is explicitly not the source of
+      truth for budget reallocation.  That role is MMM's.  MTA's value is speed
    and granularity, not causal precision.
 
 4. **Stitching + window sensitivity** is the health check on the MTA layer.

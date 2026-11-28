@@ -16,7 +16,7 @@ On synthetic data where the truth is known by construction (all numbers from
 - **Platform-credited conversions are not incrementality, and the gap grows as targeting
   sharpens.** Credited conversions are 2.50x the true incremental conversions under random
   targeting and 3.43x when the platform's score is 0.95-correlated with baseline intent. A
-  ghost-ads holdout stays unbiased at every sharpness (bias within ±0.7%, coverage 92–96%).
+  ghost-ads holdout stays unbiased at every sharpness (bias within ±0.7%, coverage 92-96%).
 - **A lift test prices the budget it was run at, not the next dollar.** At targeting
   sharpness 0.8, the average iROAS at 10% reach is 1.10 but the marginal iROAS from 10% to
   40% is 0.90. A lift test at 10% reach says "scale up" in 94% of replications, and
@@ -30,7 +30,7 @@ On synthetic data where the truth is known by construction (all numbers from
   test that fixes the audience first and then randomizes creative answers the creative
   question: it declares no winner in 93%.
 - **MMM is biased when the platform paces spend with demand, and a lift-test prior only
-  halves the damage.** True ROI is 0.71. At a spend–demand correlation of 0.6, the MMM
+  halves the damage.** True ROI is 0.71. At a spend-demand correlation of 0.6, the MMM
   reports 1.40 (+98%) and says ROI > 1 in 100% of replications. Using the lift test as a
   precision-weighted prior still gives 1.05 (+48%, ROI > 1 in 63%). Replacing the
   coefficient with the lift-test estimate gives 0.71 with 95% coverage. A simple MMM-vs-lift
@@ -87,10 +87,10 @@ Two runs produce byte-identical output. Known-answer tests are in
 
 | Decision | Platform report | Single lift test | Two-cell budget split | Audience-randomized creative test | MMM |
 |---|---|---|---|---|---|
-| Is this campaign, as it runs today, incremental? | ❌ (2.50–3.43x inflated) | ✅ | ✅ | — | ⚠️ only if spend isn't demand-paced |
-| Should we raise or cut budget? | ❌ | ❌ (prices the average, not the margin) | ✅ | — | ⚠️ calibrate the coefficient to a lift test |
-| Which creative is better? | ❌ (picks the audience) | ⚠️ answers "which campaign as delivered" | — | ✅ | ❌ |
-| Within-policy pacing and day-to-day tuning | ✅ | — | — | — | — |
+| Is this campaign, as it runs today, incremental? | ❌ (2.50-3.43x inflated) | ✅ | ✅ | - | ⚠️ only if spend isn't demand-paced |
+| Should we raise or cut budget? | ❌ | ❌ (prices the average, not the margin) | ✅ | - | ⚠️ calibrate the coefficient to a lift test |
+| Which creative is better? | ❌ (picks the audience) | ⚠️ answers "which campaign as delivered" | - | ✅ | ❌ |
+| Within-policy pacing and day-to-day tuning | ✅ | - | - | - | - |
 
 ## Limitations
 
@@ -101,7 +101,7 @@ Two runs produce byte-identical output. Known-answer tests are in
 2. **Effect sizes are chosen, not estimated.** The break-even cost in the budget-transport
    test is placed halfway between true average and marginal uplift so the decision flips.
    With a different cost, the average-vs-marginal gap may or may not change the call. The
-   size of the gap (marginal / average 0.81–0.85 for sharpness ≥ 0.5) is the transportable
+   size of the gap (marginal / average 0.81-0.85 for sharpness ≥ 0.5) is the transportable
    part.
 3. **Ghost-ads holdouts are assumed feasible and clean.** The platform must log who it
    *would* have served, and there is no interference between holdout and treated users.

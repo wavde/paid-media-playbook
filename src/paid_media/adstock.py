@@ -6,7 +6,7 @@ impression was served.  Two families are commonly used in paid-media modelling:
 - **Geometric adstock**  ``a_t = x_t + lam * a_{t-1}``.  One-parameter, memoryless
   decay.  Good first-order model for always-on paid-search spend.
 - **Delayed adstock** (Jin et al. 2017)  peaks ``theta`` weeks after exposure before
-  decaying geometrically.  Good for campaigns with a consideration lag — branded
+  decaying geometrically.    Good for campaigns with a consideration lag, such as branded
   display, video, OOH.
 
 Both functions accept a 1-D ``numpy`` array and return a transformed array of

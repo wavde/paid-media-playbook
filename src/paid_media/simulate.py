@@ -1,8 +1,8 @@
 """Simulators used across the paid-media-playbook case studies.
 
 All data in this repository is synthetic.  Framing is inspired by productivity-
-SaaS paid media — SEM and display as the two primary channels driving trial
-starts and seat activations — but no real numbers, segments, or accounts are
+SaaS paid media (SEM and display as the two primary channels driving trial
+starts and seat activations), but no real numbers, segments, or accounts are
 used.  These simulators exist so reviewers can regenerate data and verify that
 the methods recover a known ground truth.
 
@@ -29,7 +29,7 @@ RNG_DEFAULT = 42
 
 
 # ----------------------------------------------------------------------------
-# Case 01 — geo panel
+# Case 01: geo panel
 # ----------------------------------------------------------------------------
 @dataclass
 class GeoPanel:
@@ -90,7 +90,7 @@ def simulate_geo_panel(
 
 
 # ----------------------------------------------------------------------------
-# Case 02 — converting user paths
+# Case 02: converting user paths
 # ----------------------------------------------------------------------------
 @dataclass
 class UserPaths:
@@ -132,7 +132,7 @@ def simulate_user_paths(
         "organic": 0.10,
         "direct": 0.08,
     }
-    # Click probabilities by channel — display is mostly views.
+    # Click probabilities by channel. Display is mostly views.
     click_prob = {
         "paid_search": 0.95,
         "brand_search": 0.97,
@@ -190,7 +190,7 @@ def _channel_prior(channels: tuple[str, ...]) -> np.ndarray:
 
 
 # ----------------------------------------------------------------------------
-# Case 03 — conversion lift (ghost-ad / PSA)
+# Case 03: conversion lift (ghost-ad / PSA)
 # ----------------------------------------------------------------------------
 @dataclass
 class ConversionLiftData:
@@ -215,7 +215,7 @@ def simulate_conversion_lift(
 
 
 # ----------------------------------------------------------------------------
-# Case 04 — MMM weekly panel
+# Case 04: MMM weekly panel
 # ----------------------------------------------------------------------------
 @dataclass
 class MMMPanel:
@@ -287,7 +287,7 @@ def simulate_mmm_panel(
 
 
 # ----------------------------------------------------------------------------
-# Case 05 — web event log
+# Case 05: web event log
 # ----------------------------------------------------------------------------
 @dataclass
 class EventLog:
@@ -309,8 +309,8 @@ def simulate_event_log(
 
     Channels are positioned by funnel stage: display and video skew earlier in
     the journey, brand and direct skew later.  Shorter attribution windows
-    will therefore over-count brand/direct and under-count display/video —
-    the bias the case-study memo is designed to expose.
+    will therefore over-count brand/direct and under-count display/video.
+    That is the bias the case-study memo is designed to expose.
     """
     rng = np.random.default_rng(seed)
     # Funnel-stage prior: position within journey (0 = first, 1 = last).

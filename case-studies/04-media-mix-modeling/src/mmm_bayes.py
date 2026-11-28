@@ -1,4 +1,4 @@
-"""Case 04 — Bayesian media mix modeling (PyMC; optional).
+"""Case 04: Bayesian media mix modeling (PyMC; optional).
 
 Full posterior over (decay, halfsat, beta) per channel + baseline terms.
 Requires ``pip install -r requirements-mmm.txt``.
