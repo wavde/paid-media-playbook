@@ -96,18 +96,20 @@ Panel: 104 weeks x 5 channels
 MAP fit R² = 0.700
 
 channel  true_decay  fit_decay  true_halfsat  fit_halfsat  true_roas_shape_scale  fit_beta  mean_spend
-    sem        0.30       0.47      120000.0     562625.0                 0.0500    0.1380    135064.0
-display        0.55       0.47      120000.0     214831.0                 0.0180    0.0165    103593.0
-  video        0.70       0.47      250000.0     681098.0                 0.0280    0.0582     72283.0
-  brand        0.60       0.42       60000.0          0.0                 0.0350    0.0254     61730.0
-  email        0.20       0.54       10000.0       7708.0                 0.0800    0.1900      9699.0
+    sem        0.30       0.47      120000.0     562625.0                  0.050    0.1380    135064.0
+display        0.55       0.47      120000.0     214831.0                  0.018    0.0165    103593.0
+  video        0.70       0.47      250000.0     681098.0                  0.028    0.0582     72283.0
+  brand        0.60       0.42       60000.0          0.0                  0.035    0.0254     61730.0
+  email        0.20       0.54       10000.0       7708.0                  0.080    0.1900      9699.0
 ```
 
 **Read this carefully.**  R² is 0.70, which is respectable.  But the individual
 parameters are substantially off: SEM's fitted half-saturation is 4.7× the
 truth; video's is 2.7×.  Decay estimates compress toward a single value
-(~0.47) regardless of the true decay.  Only email (small spend, steady) lands
-near the truth.
+(~0.47) regardless of the true decay.  No channel lands near the truth on
+all three parameters.  A few single numbers come close: display's beta
+(0.0165 vs 0.018) and email's half-saturation (7,708 vs 10,000).  Email's
+decay (0.54 vs 0.20) and beta (0.19 vs 0.08) are both far off.
 
 This is the adstock-vs-saturation identification problem in action: Nelder-
 Mead finds a point in parameter space with low squared error, but that point
@@ -121,7 +123,8 @@ On this DGP, MAP's R² of 0.70 is deceptive: the fit is numerically reasonable
 but the underlying parameters are badly recovered (see the table above).  The
 Bayesian posterior makes that honesty explicit:
 
-- **Video**: bursty, ~40% of weeks have zero spend.  Expect a posterior HDI on
+- **Video**: bursty.  Each week has a 40% chance of video spend, and with
+  seed 0, 72 of 104 weeks (69%) have zero spend.  Expect a posterior HDI on
   $\beta_{\text{video}}$ that spans roughly $[0.010, 0.080]$, an 8× range.
   The planning implication is enormous: at the top of the HDI, video is a top
   channel; at the bottom, it's marginal.  MAP's single number hides this.

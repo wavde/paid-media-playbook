@@ -7,10 +7,12 @@ journey is the stack actually seeing?*
 
 ## TL;DR
 
-On a simulated event log with 18% user-level cookie-loss and realistic iOS
-app visibility loss, ~15% of stitched journeys span more than one user id on
-web, and iOS journeys collapse to 1 event each under ATT (vs ~6.4 on
-web/android).  Shortening the attribution window from 28 days to 1 day
+On a simulated event log where each later event of a web journey has an 18%
+chance of losing its cookie, and with realistic iOS app visibility loss, 36%
+of stitched web journeys span more than one user id (1,339 of 3,765).  Across
+all 9,068 journeys the share is 14.8%, because each of the 4,800 iOS events
+is its own one-event journey.  iOS journeys collapse to 1 event each under
+ATT (vs ~6.4 on web/android).  Shortening the attribution window from 28 days to 1 day
 doubles brand+direct's share of display+video credit and cuts upper-funnel
 credit roughly in half.
 
@@ -53,8 +55,8 @@ On iOS post-ATT, most users opt out of IDFA sharing.  App events come in with
 no stable cross-session identifier; each session is a new "user".  A 7-touch
 app journey appears to the stack as 7 separate one-touch journeys.
 
-This case simulates that by giving iOS app users a ``_ios`` suffix on every
-session.
+This case simulates that by giving every iOS app event its own user id with
+an ``ios_`` prefix (``ios_{user}_{event}``).
 
 ### 3. Attribution-window truncation
 

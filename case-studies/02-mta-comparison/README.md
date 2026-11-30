@@ -105,8 +105,9 @@ Shapley                          0.689         0.138    0.000  0.000    0.000   
   **under-credits video by −11 pp** (0.07 vs 0.18).  Brand-search and direct
   get the corresponding over-credit (+12 pp and +13 pp).  This is the gap every
   paid-media planning conversation keeps running into.
-- **Markov removal reallocates ~8 pp of credit from last-click channels back to
-  display and video**, moving closer to the truth without getting all the way
+- **Markov removal moves about 16 pp of credit back to display and video**
+  (display +7.9 pp, video +7.7 pp versus last-touch), taken from paid search,
+  brand search and direct, moving closer to the truth without getting all the way
   there.  The under-shoot relative to truth is the first-order-Markov
   stationarity assumption biting.
 - **First-touch is the mirror image of LTA.**  Right direction on display
