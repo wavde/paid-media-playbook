@@ -1,8 +1,9 @@
 # Paid Media Playbook
 
 > End-to-end measurement case studies for paid media: geo lift, multi-touch
-> attribution, conversion-lift testing, media mix modeling, and web attribution.
-> Each paired with a decision memo.
+> attribution, conversion-lift testing, media mix modeling, web attribution,
+> measurement when the platform's algorithm runs the campaign, and propensity vs
+> uplift targeting on public randomized data. Each paired with a decision memo.
 
 ![CI](https://github.com/wavde/paid-media-playbook/actions/workflows/ci.yml/badge.svg)
 
@@ -38,7 +39,7 @@ Each case includes:
 1. A business question the way a paid-media or finance partner would phrase it.
 2. An explicit estimand with the assumptions stated.
 3. A simulator that generates data with known ground truth.
-4. A method implemented in a single inspectable module (100-300 lines).
+4. A method implemented in one or two inspectable modules of a few hundred lines.
 5. A memo that would survive an interview take-home review.
 
 Start with [case 00](case-studies/00-method-selection/) for the "when to use
@@ -95,9 +96,11 @@ each case study.
   experimentation + quasi-experimental methods that underpin geo lift and
   conversion-lift (CUPED, synthetic control, DiD, propensity score, mSPRT).
 - **[experiment-toolkit](https://github.com/wavde/experiment-toolkit)**:
-  small PyPI package for sample sizing, CUPED, sequential tests, and DiD.
+  small PyPI package for sample sizing, CUPED, sequential tests, DiD, and A/B
+  tests scored by an LLM judge.
 - **[product-analytics-deepdive](https://github.com/wavde/product-analytics-deepdive)**:
-  funnel, retention, segmentation, north-star metric work.
+  funnel, retention, segmentation, north-star metric work, and an AI-analyst
+  reliability study.
 - **[analytics-sandbox](https://github.com/wavde/analytics-sandbox)**: SQL
   reference, including a last-touch attribution problem.
 
