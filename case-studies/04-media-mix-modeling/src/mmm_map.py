@@ -13,11 +13,12 @@ error under simple priors.  No posterior uncertainty; for that see
 
 The purpose of shipping both is to show:
 
-1. The MAP answer recovers the ground-truth ROAS curves in this DGP, so the
-   extra machinery in PyMC is not compulsory for a reasonable first read.
+1. The MAP answer gives a respectable fit (R² ≈ 0.70) and orders the extreme
+   channels correctly, but it does not recover the individual parameters in
+   this DGP (and its brand half-saturation collapses to ~0).
 2. Where the MAP answer is brittle (adstock/saturation trade off against each
    other, and a single point estimate hides that), the Bayesian posterior
-   makes the identification problem legible.
+   shows some of the uncertainty, though on this panel not all of it.
 """
 
 from __future__ import annotations

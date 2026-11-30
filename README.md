@@ -1,8 +1,9 @@
 # Paid Media Playbook
 
 > End-to-end measurement case studies for paid media: geo lift, multi-touch
-> attribution, conversion-lift testing, media mix modeling, and web attribution.
-> Each paired with a decision memo.
+> attribution, conversion-lift testing, media mix modeling, web attribution,
+> measurement when the platform's algorithm runs the campaign, and propensity vs
+> uplift targeting on public randomized data. Each paired with a decision memo.
 
 ![CI](https://github.com/wavde/paid-media-playbook/actions/workflows/ci.yml/badge.svg)
 
@@ -26,7 +27,7 @@ segments, or accounts are used.
 | 00 | [Method selection: when to use which](case-studies/00-method-selection/) | Decision matrix across all four methods | Complete |
 | 01 | [Geo lift for a paid-media brand campaign](case-studies/01-geo-lift/) | Synthetic control, placebo-in-space, MDE power analysis | Complete |
 | 02 | [MTA: rule-based vs data-driven](case-studies/02-mta-comparison/) | LTA, FTA, position, time-decay, Markov removal, Shapley + click/view credit weighting | Complete |
-| 03 | [Conversion lift / incrementality](case-studies/03-incrementality/) | Ghost-ad matched-market, two-proportion z, Bayesian bootstrap CI, sample-size planning | Complete |
+| 03 | [Conversion lift / incrementality](case-studies/03-incrementality/) | Ghost-ad matched-market, two-proportion z, parametric-bootstrap CI, sample-size planning | Complete |
 | 04 | [Media mix modeling](case-studies/04-media-mix-modeling/) | MAP (numpy/scipy) + Bayesian (PyMC) with adstock + Hill saturation | Complete |
 | 05 | [Web attribution deep dive](case-studies/05-web-attribution/) | Session stitching, journey reconciliation, window sensitivity, iOS/ATT loss | Complete |
 | 06 | [Measurement when targeting, creative and pacing are model-driven](case-studies/06-ai-mediated-measurement/) | Ghost-ads vs platform credit, two-cell budget split, divergent delivery, lift-calibrated MMM | Complete |
@@ -37,8 +38,9 @@ Each case includes:
 
 1. A business question the way a paid-media or finance partner would phrase it.
 2. An explicit estimand with the assumptions stated.
-3. A simulator that generates data with known ground truth.
-4. A method implemented in a single inspectable module (100-300 lines).
+3. A simulator with known ground truth (cases 01-06) or a public randomized
+   dataset (cases 07-08).
+4. A method implemented in one or two inspectable modules of a few hundred lines.
 5. A memo that would survive an interview take-home review.
 
 Start with [case 00](case-studies/00-method-selection/) for the "when to use
@@ -95,9 +97,11 @@ each case study.
   experimentation + quasi-experimental methods that underpin geo lift and
   conversion-lift (CUPED, synthetic control, DiD, propensity score, mSPRT).
 - **[experiment-toolkit](https://github.com/wavde/experiment-toolkit)**:
-  small PyPI package for sample sizing, CUPED, sequential tests, and DiD.
+  small PyPI package for sample sizing, CUPED, sequential tests, DiD, and A/B
+  tests scored by an LLM judge.
 - **[product-analytics-deepdive](https://github.com/wavde/product-analytics-deepdive)**:
-  funnel, retention, segmentation, north-star metric work.
+  funnel, retention, segmentation, north-star metric work, and an AI-analyst
+  reliability study.
 - **[analytics-sandbox](https://github.com/wavde/analytics-sandbox)**: SQL
   reference, including a last-touch attribution problem.
 

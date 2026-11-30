@@ -8,8 +8,9 @@ in that DMA have been without the push?*
 ## TL;DR
 
 On a simulated panel of 40 DMAs × 52 weeks (treatment applied to one DMA at
-week 40, true lift = +8%), synthetic control recovers the ATT within ±1 pp,
-with a placebo-in-space empirical p-value ≤ 0.10 and a clean pre-period fit.
+week 40, true lift = +8%), synthetic control estimates the lift at +9.6%,
+1.6 pp above the truth, with a placebo-in-space empirical p-value of 0.025
+and a clean pre-period fit.
 
 The **power analysis** up front is the piece that matters for a media team
 planning the test: given the weekly noise in trial-starts and a realistic post-

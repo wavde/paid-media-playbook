@@ -8,6 +8,7 @@ from pathlib import Path
 _HERE = Path(__file__).resolve()
 sys.path.insert(0, str(_HERE.parents[3] / "src"))
 
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from mmm_map import fit_mmm_map  # noqa: E402
 
@@ -52,6 +53,17 @@ def main() -> None:
         bfit = fit_mmm_bayes(sim.data, sim.channels, draws=500, tune=500, chains=2, random_seed=0)
         mean_spend = {ch: float(sim.data[ch].mean()) for ch in sim.channels}
         print(posterior_roas(bfit, sim.channels, mean_spend).to_string(index=False))
+        print()
+        params = [f"{p}_{ch}" for ch in sim.channels for p in ("decay", "halfsat", "beta")]
+        cols = ["mean", "hdi_3%", "hdi_97%", "r_hat"]
+        print(bfit.summary.loc[params, cols].to_string())
+        print()
+        post = bfit.trace.posterior
+        for ch in sim.channels:
+            d, k, b = (post[f"{p}_{ch}"].to_numpy().reshape(-1)
+                       for p in ("decay", "halfsat", "beta"))
+            print(f"{ch:>8}  corr(decay, halfsat) = {np.corrcoef(d, k)[0, 1]:+.2f}  "
+                  f"corr(halfsat, beta) = {np.corrcoef(k, b)[0, 1]:+.2f}")
     except ImportError:
         print("PyMC not installed, skipping Bayesian fit.")
         print("Install with:  pip install -r requirements-mmm.txt")

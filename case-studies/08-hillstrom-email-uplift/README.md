@@ -29,8 +29,8 @@ out-of-fold.
   10% and 20% reach. The one clear gain is at 50% reach: 64.4% (2.3%) of incremental visits
   against 56.7% (2.2%).
 - **Conversions are too rare to say much.** There are about 212 incremental conversions from
-  sending any e-mail, so most conversion ratios are not estimable, and every share has an SE of
-  5 points or more.
+  sending any e-mail, so most conversion ratios are not estimable. Below full reach, every
+  share has an SE of at least 3 points, and at 20% to 50% reach it is about 6 to 8 points.
 
 **What this changes.** Case 07's conclusion was that propensity targeting already finds the
 persuadable users, so an uplift model mostly isn't worth it. That turns out to be a property of

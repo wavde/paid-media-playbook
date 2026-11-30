@@ -1,7 +1,7 @@
 # Case 03: Conversion lift / incrementality
 
 **Method:** Matched-market (ghost-ad / PSA) conversion-lift test with two-
-proportion z-test readout and a Bayesian bootstrap CI on relative lift.
+proportion z-test readout and a parametric-bootstrap CI on relative lift.
 **Question:** *Among users we intended to serve a paid-media ad to, what is the
 incremental conversion rate over an unexposed holdout?*
 
@@ -25,8 +25,8 @@ sit between 0.3% and 1.0%, which means even a +10% lift needs 100k+ per arm.
 This case is built so the *first* output of the script is the power analysis.
 If the MDE under your planned budget is larger than the lift you plausibly
 expect, the right answer is to kill the test, not run it underpowered and
-misread the null as evidence of no effect.  At p=0.005 and a +10% relative
-lift target, the required per-arm sample is ≈ 325k.  That is a much higher
+misread the null as evidence of no effect.  At a 0.5% base rate and a +10% relative
+lift target, the required per-arm sample is ≈ 328k.  That is a much higher
 bar than most teams quote casually.
 
 ## Method
@@ -41,8 +41,11 @@ cost).  The conversion window runs 7-28 days.  The critical design invariants:
    so selection bias from who-actually-sees-the-ad doesn't leak in.
 2. Both arms are subject to the same downstream funnel and the same other
    media.  The estimand is the marginal effect of this one placement.
-3. The holdout is not small: a 1% PSA holdout on a 20M eligibility pool gives
-   200k control users, which is the floor for a 0.5%-base, +10%-lift test.
+3. The holdout is not small.  The ≈ 328k per arm above assumes equal arms.
+   A 1% PSA holdout on a 20M eligibility pool gives 200k control users against
+   19.8M treated.  With a treated arm that large, a 0.5%-base, +10%-lift test
+   needs only about 160k control users for 80% power, so 200k clears the bar
+   (about 88% power) without much room to spare.
 
 ### Analysis
 

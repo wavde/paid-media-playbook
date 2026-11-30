@@ -7,8 +7,8 @@ has to get right *before* any attribution rule is applied:
 - **Session stitching**: gaps > ``session_gap_seconds`` end a session.
 - **Device-bridged identity**: stitch sessions that share a ``device_bridge_id``
   (e.g., authenticated user id post-login) into one journey.
-- **Cookie-loss diagnostic**: count the fraction of users who appear under
-  multiple ids within the window.
+- **Cookie-loss diagnostic**: count the fraction of journeys that span more
+  than one user id.
 - **Attribution-window sensitivity**: compute last-touch share by channel under
   1-day, 7-day and 28-day post-click windows; the delta is the visibility you
   lose when iOS/ATT truncates you to short windows.
@@ -39,9 +39,10 @@ def stitch_sessions(
     A **session** is a contiguous run of events for a single user_id separated
     by gaps < ``session_gap_seconds``.  A **journey** is a set of sessions
     linked by a device bridge; here we approximate the bridge by the
-    common prefix of ``user_id`` (``u_00123``, ``u_00123_b``, ``u_00123_ios``
-    all fold to the same journey).  A real system would use a login id, an
-    IDFV, or a probabilistic match.
+    common prefix of ``user_id``: ``u_00123`` and ``u_00123_b`` (a lost
+    cookie) fold to the same journey.  iOS ids (``ios_00123_4``) have no such
+    prefix, so each iOS event is its own journey.  A real system would use a
+    login id, an IDFV, or a probabilistic match.
     """
     df = events.sort_values(["user_id", "event_ts"]).copy()
     df["journey_id"] = df["user_id"].str.extract(r"^(u_\d+)")[0].fillna(df["user_id"])

@@ -1,5 +1,9 @@
 # Optional: PyMC stack for the Bayesian MMM in case 04.
 # The numpy/scipy MAP reference in the same case runs without these.
+# Pinned to the versions the case 04 README results were produced with.
+# numba is used when no C++ compiler is available: set PYTENSOR_FLAGS=mode=NUMBA.
 -r requirements.txt
-pymc>=5.10
-arviz>=0.17
+pymc==5.28.5
+pytensor==2.38.3
+arviz==0.23.4
+numba==0.65.1

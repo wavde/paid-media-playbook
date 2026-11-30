@@ -16,7 +16,7 @@ def test_required_sample_size_scales_with_lift():
 
 
 def test_required_sample_size_low_base_rate():
-    # At p=0.005, +10% rel lift, two-prop pooled z requires ~325k per arm.
+    # At a 0.5% base rate, +10% rel lift, two-prop pooled z requires ~328k per arm.
     n = required_sample_size(base_rate=0.005, rel_lift=0.10)
     assert 250_000 < n < 400_000, n
 

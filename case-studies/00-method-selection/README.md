@@ -1,6 +1,7 @@
 # Case 00: When to use which (a decision matrix for paid-media measurement)
 
-The four methods in this playbook answer different questions.  Picking the
+The four core methods in this playbook (geo lift, MTA, conversion lift and MMM)
+answer different questions.  Picking the
 wrong one produces an answer that looks precise and is systematically biased.
 
 ## The question → method map
@@ -13,6 +14,8 @@ wrong one produces an answer that looks precise and is systematically biased.
 | "How should we allocate budget across channels at steady state?" | Media mix modeling | **04** |
 | "Is our measurement stack seeing what we think it's seeing?" | Session stitching + window sensitivity | **05** |
 | "Can we trust the platform's numbers when its algorithm picks audience, creative and pacing?" | Ghost-ads holdout, two-cell budget split, audience-randomized creative test, lift-calibrated MMM | **06** |
+| "Should we target the users most likely to convert, or the ones the ad changes most?" | Uplift (T-learner) vs propensity ranking on a randomized test | **07** |
+| "Does that targeting rule hold for another advertiser and channel?" | The case 07 checks replicated on a second randomized experiment, cross-fitted | **08** |
 
 ## The comparative view
 
