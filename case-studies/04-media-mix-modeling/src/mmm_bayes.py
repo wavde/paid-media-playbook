@@ -43,6 +43,7 @@ def fit_mmm_bayes(
     - ``sigma``     ~ HalfNormal(data std)
     """
     import pymc as pm  # lazy import
+    import pytensor
     import pytensor.tensor as pt
 
     weeks = len(data)
@@ -65,14 +66,16 @@ def fit_mmm_bayes(
             k = pm.HalfNormal(f"halfsat_{ch}", sigma=spend_means[ch])
             beta = pm.HalfNormal(f"beta_{ch}", sigma=0.05)
 
-            # Adstock via scan (geometric carryover).
-            def _adstock_step(x_t, prev, d=decay):  # noqa: B023
+            # Adstock via scan (geometric carryover).  ``decay`` is passed as a
+            # non-sequence so PyMC can see it in the logp graph.
+            def _adstock_step(x_t, prev, d):
                 return x_t + d * prev
 
-            adstk, _ = pt.scan(
+            adstk, _ = pytensor.scan(
                 fn=_adstock_step,
                 sequences=pt.as_tensor_variable(spend[ch]),
                 outputs_info=pt.as_tensor_variable(np.float64(0.0)),
+                non_sequences=[decay],
             )
             adstk = adstk * (1.0 - decay)
             sat = adstk ** 1.4 / (k ** 1.4 + adstk ** 1.4)
@@ -104,7 +107,7 @@ def posterior_roas(
         sat = x ** 1.4 / (k ** 1.4 + x ** 1.4)
         contrib = beta * sat * x
         roas = contrib / x  # trials per $ (steady-state)
-        hdi = az.hdi(roas.reshape(1, -1), hdi_prob=0.94).squeeze()
+        hdi = np.asarray(az.hdi(roas, hdi_prob=0.94)).reshape(-1)
         rows.append(
             {
                 "channel": ch,
